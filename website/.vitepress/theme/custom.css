@@ -1,0 +1,369 @@
+/* ===== 简约扁平化设计风格 ===== */
+
+/* 色彩变量 */
+:root {
+  /* 主色调 - 蓝紫色 */
+  --vp-c-brand-1: #6366F1;
+  --vp-c-brand-2: #818CF8;
+  --vp-c-brand-3: #4F46E5;
+
+  /* 背景色 */
+  --vp-c-bg: #FFFFFF;
+  --vp-c-bg-soft: #F9FAFB;
+  --vp-c-bg-mute: #F3F4F6;
+
+  /* 文字色 */
+  --vp-c-text-1: #111827;
+  --vp-c-text-2: #4B5563;
+  --vp-c-text-3: #6B7280;
+
+  /* 边框 */
+  --vp-c-divider: #E5E7EB;
+  --vp-c-border: #D1D5DB;
+
+  /* 辅助色 */
+  --vp-c-green-1: #10B981;
+  --vp-c-yellow-1: #F59E0B;
+  --vp-c-red-1: #EF4444;
+
+  /* 圆角 */
+  --vp-border-radius: 8px;
+
+  /* 阴影（扁平化：最小化阴影）*/
+  --vp-shadow-1: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --vp-shadow-2: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* 深色模式 */
+.dark {
+  --vp-c-bg: #0F172A;
+  --vp-c-bg-soft: #1E293B;
+  --vp-c-bg-mute: #334155;
+
+  --vp-c-text-1: #F1F5F9;
+  --vp-c-text-2: #CBD5E1;
+  --vp-c-text-3: #94A3B8;
+
+  --vp-c-divider: #334155;
+  --vp-c-border: #475569;
+}
+
+/* 字体 */
+:root {
+  --vp-font-family-base: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+/* 全局样式优化 */
+body {
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 标题样式 */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--vp-c-divider);
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+/* 首页自定义样式 */
+.VPHome {
+  padding-top: 0 !important;
+}
+
+.VPHero {
+  padding: 80px 24px !important;
+  background: linear-gradient(135deg, var(--vp-c-bg) 0%, var(--vp-c-bg-soft) 100%);
+}
+
+.VPHero .name {
+  font-size: 3.5rem !important;
+  font-weight: 700;
+  background: linear-gradient(120deg, var(--vp-c-brand-1) 30%, var(--vp-c-brand-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.VPHero .tagline {
+  font-size: 1.5rem;
+  color: var(--vp-c-text-2);
+  margin-top: 1rem;
+}
+
+.VPButton {
+  border-radius: var(--vp-border-radius) !important;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.VPButton.brand {
+  background: var(--vp-c-brand-1) !important;
+  border-color: var(--vp-c-brand-1) !important;
+}
+
+.VPButton.brand:hover {
+  background: var(--vp-c-brand-3) !important;
+  border-color: var(--vp-c-brand-3) !important;
+  transform: translateY(-2px);
+}
+
+/* 特性卡片 */
+.VPFeature {
+  border: 1px solid var(--vp-c-border);
+  border-radius: var(--vp-border-radius);
+  padding: 24px;
+  background: var(--vp-c-bg);
+  transition: all 0.3s ease;
+}
+
+.VPFeature:hover {
+  border-color: var(--vp-c-brand-1);
+  box-shadow: var(--vp-shadow-2);
+  transform: translateY(-4px);
+}
+
+.VPFeature .icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* 代码块优化 */
+div[class*='language-'] {
+  border-radius: var(--vp-border-radius);
+  margin: 1.5rem 0;
+  border: 1px solid var(--vp-c-divider);
+}
+
+div[class*='language-']:hover {
+  border-color: var(--vp-c-brand-2);
+}
+
+div[class*='language-'] code {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 代码块复制按钮 */
+div[class*='language-'] .copy {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+div[class*='language-']:hover .copy {
+  opacity: 1;
+}
+
+/* 提示框样式 */
+.custom-block {
+  border-radius: var(--vp-border-radius);
+  padding: 16px;
+  margin: 1.5rem 0;
+  border-left: 4px solid;
+}
+
+.custom-block.tip {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.custom-block.warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: var(--vp-c-yellow-1);
+}
+
+.custom-block.danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--vp-c-red-1);
+}
+
+.custom-block-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* 表格样式 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  border-radius: var(--vp-border-radius);
+  overflow: hidden;
+}
+
+thead {
+  background: var(--vp-c-bg-mute);
+}
+
+th, td {
+  padding: 12px 16px;
+  text-align: left;
+  border: 1px solid var(--vp-c-divider);
+}
+
+th {
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+tbody tr:hover {
+  background: var(--vp-c-bg-soft);
+}
+
+/* 侧边栏优化 */
+.VPSidebar {
+  padding-top: 24px;
+}
+
+.VPSidebarItem {
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.VPSidebarItem:hover {
+  background: var(--vp-c-bg-soft);
+}
+
+.VPSidebarItem.active {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* 导航栏优化 */
+.VPNav {
+  border-bottom: 1px solid var(--vp-c-divider);
+  backdrop-filter: blur(8px);
+}
+
+.VPNavBar {
+  padding: 0 24px;
+}
+
+/* 目录导航 */
+.VPDocAsideOutline {
+  padding-left: 16px;
+  border-left: 2px solid var(--vp-c-divider);
+}
+
+.VPDocAsideOutline .outline-link {
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.VPDocAsideOutline .outline-link:hover {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.VPDocAsideOutline .outline-link.active {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+/* 链接样式 */
+a {
+  color: var(--vp-c-brand-1);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--vp-c-brand-3);
+}
+
+/* 内联代码 */
+:not(pre) > code {
+  background: var(--vp-c-bg-mute);
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: var(--vp-font-family-mono);
+}
+
+/* 引用块 */
+blockquote {
+  border-left: 4px solid var(--vp-c-brand-1);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: var(--vp-c-text-2);
+  font-style: italic;
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .VPHero .name {
+    font-size: 2.5rem !important;
+  }
+
+  .VPHero .tagline {
+    font-size: 1.2rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* 滚动条优化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vp-c-bg-soft);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vp-c-divider);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vp-c-brand-2);
+}
+
+/* 平滑滚动 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* 焦点样式 */
+*:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* 选中文本 */
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+}
