@@ -6,7 +6,7 @@ hero:
   text: "实战教程"
   tagline: 通过真实项目案例，边做边学 Claude Code 的各种功能
   image:
-    src: /logo.svg
+    src: /logo2.jpg
     alt: Claude Code
   actions:
     - theme: brand
@@ -182,6 +182,13 @@ features:
   border-color: var(--vp-c-brand-1);
 }
 
+/* 💡 统计数据的数字渐变效果
+   应用位置：首页"12章节"、"81个代码示例"等大数字
+   修改方式：
+   - 改颜色：修改 #6366F1 和 #818CF8 为其他颜色（建议与主题色保持一致）
+   - 改角度：120deg 改为其他值
+   - 纯色数字：去掉这4行，改用 color: var(--vp-c-brand-1);
+*/
 .stat-number {
   font-size: 3rem;
   font-weight: 700;
@@ -293,7 +300,16 @@ features:
   font-size: 1rem;
 }
 
-/* CTA 区域 */
+/* 💡 CTA（行动呼吁）区域背景渐变
+   应用位置：首页底部"准备好了吗？"区域
+   这是一个半透明的品牌色渐变背景（透明度 0.1 = 10%）
+   修改方式：
+   - 改颜色：修改 rgba 中的前三个数字（99, 102, 241 是 #6366F1 的 RGB 值）
+   - 改透明度：0.1 改为其他值（0=完全透明，1=完全不透明）
+   - 改角度：135deg 改为其他值
+   - 纯色背景：background: var(--vp-c-bg-soft);
+   - 品牌色背景：background: var(--vp-c-brand-1); （需同时修改文字颜色为白色）
+*/
 .cta-section {
   text-align: center;
   margin: 4rem 0 0;

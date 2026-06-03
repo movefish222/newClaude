@@ -5,15 +5,26 @@ export default defineConfig({
   description: '通过真实项目学习 Claude Code 的完整实战教程',
   lang: 'zh-CN',
 
+  // 只把 index.md 和 docs/ 下的教程作为站点页面，
+  // 排除项目说明类 Markdown（README/部署/总结等）
+  srcExclude: ['README.md', 'DEPLOYMENT.md', 'PROJECT_SUMMARY.md'],
+
+  // ========================================
+  // 【head】浏览器层面的图标与主题色配置
+  // ========================================
   head: [
+    // favicon：浏览器标签页显示的小图标。更换 Logo 时若改了文件名，这里要同步修改
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    // theme-color：移动端浏览器地址栏/状态栏的主题色，建议与品牌主色 --vp-c-brand-1 保持一致
     ['meta', { name: 'theme-color', content: '#6366F1' }],
     ['meta', { name: 'og:type', content: 'website' }],
     ['meta', { name: 'og:locale', content: 'zh_CN' }],
   ],
 
   themeConfig: {
-    logo: '/logo.svg',
+    // logo：网站左上角导航栏显示的 Logo。路径相对于 public/ 目录
+    // 更换 Logo：替换 public/logo2.jpg 文件，或改这里指向新文件名
+    logo: '/logo2.jpg',
 
     nav: [
       { text: '首页', link: '/' },

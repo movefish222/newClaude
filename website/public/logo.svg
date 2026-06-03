@@ -1,0 +1,44 @@
+<!--
+  Logo 图标说明
+  =============
+
+  文件位置：website/public/logo.svg
+
+  【如何更换 Logo】
+  方法1: 直接替换此文件，保持文件名为 logo.svg
+  方法2: 使用新文件名，需同时修改以下位置：
+    - website/.vitepress/config.mts 第 13 行（favicon）
+    - website/.vitepress/config.mts 第 20 行（导航栏）
+    - website/index.md 第 8 行（首页 Hero 区域）
+
+  【尺寸要求】
+  - 推荐尺寸：48×48 像素
+  - viewBox 保持 "0 0 48 48"
+  - 可以改变实际宽高，但 viewBox 保持不变以确保比例
+
+  【颜色说明】
+  - 背景渐变：#6366F1 → #818CF8（与主题色保持一致）
+  - 线条颜色：white（白色）
+  - 如需修改背景色，同步修改第 8-9 行的 stop-color
+-->
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 圆角矩形背景，填充渐变色 -->
+  <rect width="48" height="48" rx="12" fill="url(#gradient)"/>
+
+  <!-- 左侧代码符号 < -->
+  <path d="M16 18L11 24L16 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 右侧代码符号 > -->
+  <path d="M32 18L37 24L32 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 中间斜线 / -->
+  <path d="M27 14L21 34" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 渐变定义 -->
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>  <!-- 起始色：主品牌色（蓝紫色）-->
+      <stop offset="1" stop-color="#818CF8"/>  <!-- 结束色：品牌辅助色（浅紫色）-->
+    </linearGradient>
+  </defs>
+</svg>
